@@ -7,4 +7,13 @@ A *bulleted* list:
 - item 2
 - item 3
 
-An example of text with **bold** and *italic* fonts.  
+An example of text with **bold** and *italic* fonts. 
+
+## My Project Description
+
+- **What will the application do?**
+My application will be a project risk register that lets a user record risks for a project, including a title, category, likelihood, and impact. The app will calculate a risk score from the factors of likelihood and impact, and let the user list, update, and close risks while displaying the highest priority ones first. Later, it will save and load the entire risk register and add a simple GUI to view and manage the risks.
+- **Who will use it?**
+Users of the app will primarily be those who run or contribute to projects and seek a simple way of keeping risks visible and prioritized. For instance, the user is part of a student business and wants to manage deadlines, dependencies, and scope risks. 
+- **Why is this project of interest to you?**
+I am interested in this project idea because I often find myself in situations, whether in solo work or team work, where I overthink what decisions to make and how to prioritize tasks. Lately, I found that writing all my university course assignments and deadlines into an excel sheet with clear labels and dates greatly helped release a lot of mental pressure. I stopped overthinking as much because I could easily scan over my excel sheet to make a logical decision about priorities and the order of completing tasks throughout the day. In this direction, I came up with my current project idea, which is similar to my homework excel sheet, except it helps record and organize risks, which would likely be a very valuable tool in real career environments.
