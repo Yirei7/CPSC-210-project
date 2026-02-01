@@ -17,3 +17,10 @@ My application will be a project risk register that lets a user record risks for
 Users of the app will primarily be those who run or contribute to projects and seek a simple way of keeping risks visible and prioritized. For instance, the user is part of a student business and wants to manage deadlines, dependencies, and scope risks. 
 - **Why is this project of interest to you?**
 I am interested in this project idea because I often find myself in situations, whether in solo work or team work, where I overthink what decisions to make and how to prioritize tasks. Lately, I found that writing all my university course assignments and deadlines into an excel sheet with clear labels and dates greatly helped release a lot of mental pressure. I stopped overthinking as much because I could easily scan over my excel sheet to make a logical decision about priorities and the order of completing tasks throughout the day. In this direction, I came up with my current project idea, which is similar to my homework excel sheet, except it helps record and organize risks, which would likely be a very valuable tool in real career environments.
+
+
+## User Stories
+- As a user, I want to be able to add a risk to my risk register and specify its title, category, likelihood, and impact.
+- As a user, I want to be able to view the list of risks in my risk register, including each risk's priority score and status.
+- As a user, I want to be able to update a risk's likelihood and impact after it is added, so the priority score updates.
+- As a user, I want to be able to close a risk when it is no longer active, so it no longer appears in the open risks list.
