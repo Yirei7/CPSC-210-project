@@ -9,7 +9,7 @@ public class Risk {
 
     // REQUIRES: id > 0; title is not null; category is not null; likelihood in [1, 5]; impact in [1, 5]
     // EFFECTS: constructs a risk entry with given id/title/category/likelihood/impact and status
-    public Risk() {
+    public Risk(int id, String title, String category, int likelihood, int impact) {
         // stub
     }
 
@@ -51,14 +51,14 @@ public class Risk {
     // REQUIRES: likelihood is in [1, 5]
     // MODIFIES: this
     // EFFECTS: sets this risk's likelihood to given value
-    public void setLikelihood() {
+    public void setLikelihood(int likelihood) {
         // stub
     }
     
     // REQUIRES: impact is in [1, 5]
     // MODIFIES: this
     // EFFECTS: sets this risk's impact to the given value
-    public void setImpact() {
+    public void setImpact(int impact) {
         // stub
     }
 
