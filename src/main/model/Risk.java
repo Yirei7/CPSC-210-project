@@ -7,70 +7,87 @@ package model;
  */
 public class Risk {
 
+    private int id;
+    private String title;
+    private String category;
+    private int likelihood;
+    private int impact;
+    private RiskStatus status;
+
     // REQUIRES: id > 0; title is not null; category is not null; likelihood in [1, 5]; impact in [1, 5]
     // EFFECTS: constructs a risk entry with given id/title/category/likelihood/impact and status
     public Risk(int id, String title, String category, int likelihood, int impact) {
-        // stub
+        this.id = id;
+        this.title = title;
+        this.category = category;
+
+        setLikelihood(likelihood);
+        setImpact(impact);
+        
+        this.status = RiskStatus.OPEN;
     }
 
     // EFFECTS: returns this risk's unique id
     public int getId() {
-        return 0;
+        return id;
     }
 
     // EFFECTS: returns this risk's title
     public String getTitle() {
-        return "";
+        return title;
     }
 
     // EFFECTS: returns this risk's category
     public String getCategory() {
-        return "";
+        return category;
     }
 
     // EFFECTS: returns this risk's likelihood (1 to 5)
     public int getLikelihood() {
-        return 0;
+        return likelihood;
     }
 
     // EFFECTS: returns this risk's impact (1 to 5)
     public int getImpact() {
-        return 0;
+        return impact;
     }
 
     // EFFECTS: return this risk's status (OPEN or CLOSED)
     public RiskStatus getStatus() {
-        return null;
+        return status;
     }
 
     // EFFECTS: returns likelihood * impact
     public int getScore() {
-        return 0;
+        return likelihood * impact;
     }
 
     // REQUIRES: likelihood is in [1, 5]
     // MODIFIES: this
     // EFFECTS: sets this risk's likelihood to given value
     public void setLikelihood(int likelihood) {
-        // stub
+        this.likelihood = likelihood;
     }
     
     // REQUIRES: impact is in [1, 5]
     // MODIFIES: this
     // EFFECTS: sets this risk's impact to the given value
     public void setImpact(int impact) {
-        // stub
+        this.impact = impact;
     }
 
     // MODIFIES: this
     // EFFECTS: sets status to CLOSED
     public void close() {
-        // stub
+        status = RiskStatus.CLOSED;
     }
 
     // EFFECTS: returns a human readable single line summary of risk
     @Override
     public String toString() {
-        return "";
+        return String.format(
+            "ID %d | %s | Cat: %s | L=%d I=%d | Score=%d | %s",
+            id, title, category, likelihood, impact, getScore(), status
+        );
     }
 }

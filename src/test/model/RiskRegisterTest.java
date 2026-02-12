@@ -8,7 +8,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
 public class RiskRegisterTest {
@@ -31,6 +31,15 @@ public class RiskRegisterTest {
         RiskRegister rr = new RiskRegister();
         Risk r = rr.addRisk("Test", "Cat", 1, 1);
         assertEquals(1, r.getId());
+    }
+
+    @Test
+    public void testStartingIdConstructorUsesStartingId() {
+        RiskRegister rr = new RiskRegister(10);
+        Risk a = rr.addRisk("A", "BBall", 1, 1);
+        Risk b = rr.addRisk("B", "BBall", 1, 1);
+        assertEquals(10, a.getId());
+        assertEquals(11, b.getId());
     }
 
     @Test
@@ -78,28 +87,29 @@ public class RiskRegisterTest {
     }
 
     @Test
-    public void testGetOpenRisksSortedOrdersByScoreDescending() {
-        List<Risk> open = register.getOpenRisksSorted();
+    public void testGetOpenRisksReturnsAllOpenInInsertionOrder() {
+        List<Risk> open = register.getOpenRisks();
         assertEquals(3, open.size());
-        assertEquals(r2, open.get(0));
-        assertEquals(r3, open.get(1));
-        assertEquals(r1, open.get(2));
+        assertEquals(r1, open.get(0));
+        assertEquals(r2, open.get(1));
+        assertEquals(r3, open.get(2));
     }
 
     @Test
-    public void testGetOpenRisksSortedExcludesClosedRisks() {
+    public void testGetOpenRisksExcludesClosedRisks() {
         assertTrue(register.closeRisk(r2.getId()));
-        List<Risk> open = register.getOpenRisksSorted();
+        List<Risk> open = register.getOpenRisks();
         assertEquals(2, open.size());
         assertFalse(open.contains(r2));
     }
 
     @Test
-    public void testGetOpenRisksSortedTieBreaksBySmallerId() {
+    public void testGetOpenRisksKeepsInsertionOrderEvenIfScoresDiffer() {
         RiskRegister rr = new RiskRegister();
-        Risk a = rr.addRisk("A", "Punk", 2, 2);
-        Risk b = rr.addRisk("B", "Punk", 1, 4);
-        List<Risk> open = rr.getOpenRisksSorted();
+        Risk a = rr.addRisk("A", "Punk", 1, 5);
+        Risk b = rr.addRisk("B", "Punk", 5, 5);
+        List<Risk> open = rr.getOpenRisks();
+
         assertEquals(2, open.size());
         assertEquals(a, open.get(0));
         assertEquals(b, open.get(1));

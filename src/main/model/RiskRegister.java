@@ -10,23 +10,41 @@ import java.util.List;
  */
 public class RiskRegister {
 
+    private List<Risk> risks;
+    private int nextId;
+
     // EFFECTS: constructs empty register with nextId set to 1
     public RiskRegister() {
-        // stub
+        risks = new ArrayList<>();
+        nextId = 1;
     }
 
-    
+    public RiskRegister(int startingId) {
+        risks = new ArrayList<>();
+        nextId = startingId;
+    }
+
+
 
     // REQUIRES: title is not null; category is not null; likelihood in [1, 5]; impact in [1, 5]
     // MODIFIES: this
     // EFFECTS: creates a new risk with a fresh id, adds it to the register, increments nextId,
     //          and returns the created risk
     public Risk addRisk(String title, String category, int likelihood, int impact) {
-        return null;
+        Risk r = new Risk(nextId, title, category, likelihood, impact);
+        nextId++;
+
+        risks.add(r);
+        return r;
     }
 
     // EFFECTS: returns the risk with matching id, or null if no such risk exists
     public Risk findById(int id) {
+        for (Risk r : risks) {
+            if (r.getId() == id) {
+                return r;
+            }
+        }
         return null;
     }
 
@@ -36,7 +54,17 @@ public class RiskRegister {
     //          and returns true;
     //          otherwise returns false and makes no changes
     public boolean updateRisk(int id, int likelihood, int impact) {
-        return false;
+        Risk r = findById(id);
+        if (r == null) {
+            return false;
+        }
+        if (r.getStatus() == RiskStatus.CLOSED) {
+            return false;
+        }
+
+        r.setImpact(impact);
+        r.setLikelihood(likelihood);
+        return true;
     }
 
     // MODIFIES: this
@@ -44,16 +72,34 @@ public class RiskRegister {
     //          returns true;
     //          otherwise returns false and makes no changes
     public boolean closeRisk(int id) {
-        return false;
+        Risk r = findById(id);
+        if (r == null) {
+            return false;
+        }
+        if (r.getStatus() == RiskStatus.CLOSED) {
+            return false;
+        }
+
+        r.close();
+        return true;
     }
 
-    // EFFECTS: returns a new list containing only OPEN risks sorted by priority
-    public List<Risk> getOpenRisksSorted() {
-        return null;
+    // EFFECTS: returns a new list containing only OPEN risks
+    public List<Risk> getOpenRisks() {
+        List<Risk> open = new ArrayList<>();
+
+        for (Risk r : risks) {
+            if (r.getStatus() == RiskStatus.OPEN) {
+                open.add(r);
+            }
+        }
+
+        return open;
     }
+
 
     // EFFECTS: returns a new list containing all risks currently stored in the register
     public List<Risk> getAllRisks() {
-        return null;
+        return new ArrayList<>(risks);
     } 
 }
