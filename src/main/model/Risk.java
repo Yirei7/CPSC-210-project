@@ -17,6 +17,16 @@ public class Risk {
     // REQUIRES: id > 0; title is not null; category is not null; likelihood in [1, 5]; impact in [1, 5]
     // EFFECTS: constructs a risk entry with given id/title/category/likelihood/impact and status
     public Risk(int id, String title, String category, int likelihood, int impact) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("id must be > 0");
+        }
+        if (title == null) {
+            throw new IllegalArgumentException("title cannot be null");
+        }
+        if (category == null) {
+            throw new IllegalArgumentException("category cannot be null");
+        }
+        
         this.id = id;
         this.title = title;
         this.category = category;
@@ -66,6 +76,9 @@ public class Risk {
     // MODIFIES: this
     // EFFECTS: sets this risk's likelihood to given value
     public void setLikelihood(int likelihood) {
+        if (likelihood < 1 || likelihood > 5) {
+            throw new IllegalArgumentException("Likelihood must be 1 to 5");
+        }
         this.likelihood = likelihood;
     }
     
@@ -73,6 +86,9 @@ public class Risk {
     // MODIFIES: this
     // EFFECTS: sets this risk's impact to the given value
     public void setImpact(int impact) {
+        if (impact < 1 || impact > 5) {
+            throw new IllegalArgumentException("Impact must be 1 to 5");
+        }
         this.impact = impact;
     }
 

@@ -1,7 +1,9 @@
 package ui;
 
+import java.util.List;
 import java.util.Scanner;
 
+import model.Risk;
 import model.RiskRegister;
 
 /**
@@ -9,49 +11,133 @@ import model.RiskRegister;
  */
 public class RiskApp {
 
+    private RiskRegister register;
+    private Scanner scanner;
     
     // EFFECTS: runs risk application
     public RiskApp() {
-        // stub
+        register = new RiskRegister();
+        scanner = new Scanner(System.in);
+        runApp();
     }
 
     // MODIFIES: this
     // EFFECTS: runs the main menu loop until the user exits
     private void runApp() {
-        // stub
+        boolean keepGoing = true;
+
+        while (keepGoing) {
+            printMenu();
+            int choice = readInt("Choose: ");
+
+            if (choice == 1) {
+                addRisk();
+            } else if (choice == 2) {
+                listOpenRisks();
+            } else if (choice == 3) {
+                updateRisk();
+            } else if (choice == 4) {
+                closeRisk();
+            } else if (choice == 5) {
+                keepGoing = false;
+                System.out.println("Seeya later!");
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
+
+        scanner.close();
     }
 
     // EFFECTS: prints menu options
     private void printMenu() {
-        // stub
+        System.out.println();
+        System.out.println("Risk Register");
+        System.out.println("1) Add risk");
+        System.out.println("2) List open risks");
+        System.out.println("3) Update risk likelihood and impact");
+        System.out.println("4) Close risk");
+        System.out.println("5) Exit");
     }
 
     // MODIFIES: this
     // EFFECTS: prompts user for risk info and adds a risk to the register
     private void addRisk() {
-        // stub
+        System.out.println("Title: ");
+        String title = scanner.nextLine().trim();
+
+        System.out.println("Category: ");
+        String category = scanner.nextLine().trim();
+
+        int likelihood = readInt("Likelihood (1 to 5): ");
+        int impact = readInt("Impact (1 to 5): ");
+
+        try {
+            Risk r = register.addRisk(title, category, likelihood, impact);
+            System.out.println("Added: " + r);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     // EFFECTS: prints all open risks (in insertion order)
     private void listOpenRisks() {
-        // stub
+        List<Risk> open = register.getOpenRisks();
+
+        if (open.isEmpty()) {
+            System.out.println("No open risks.");
+            return;
+        }
+
+        for (Risk r : open) {
+            System.out.println(r);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: prompts for id and new likelihood/impact and updates the risk if possible
     private void updateRisk() {
-        // stub
+        int id = readInt("Risk ID: ");
+        int likelihood = readInt("New likelihood (1 to 5): ");
+        int impact = readInt("New impact (1 to 5): ");
+
+        try {
+            boolean ok = register.updateRisk(id, likelihood, impact);
+            if (ok) {
+                System.out.println("Updated.");
+            } else {
+                System.out.println("Not found, or already closed.");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: prompts for id and closes the risk if possible
     private void closeRisk() {
-        // stub
+        int id = readInt("Risk ID to close: ");
+        boolean ok = register.closeRisk(id);
+
+        if (ok) {
+            System.out.println("Closed.");
+        } else {
+            System.out.println("Not found, or already closed.");
+        }
     }
 
     // MODIFIES: System.in, System.out
     // EFFECTS: prints prompt, reads an integer, reprompts until valid, and returns it
-    private int readInt() {
-        return 0;
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String s = scanner.nextLine().trim();
+
+            try {
+                return Integer.parseInt(s);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter an integer.");
+            }
+        }
     }
 }

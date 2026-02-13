@@ -20,6 +20,9 @@ public class RiskRegister {
     }
 
     public RiskRegister(int startingId) {
+        if (startingId < 1) {
+            throw new IllegalArgumentException("startingId must be >= 1");
+        }
         risks = new ArrayList<>();
         nextId = startingId;
     }
@@ -31,6 +34,13 @@ public class RiskRegister {
     // EFFECTS: creates a new risk with a fresh id, adds it to the register, increments nextId,
     //          and returns the created risk
     public Risk addRisk(String title, String category, int likelihood, int impact) {
+        if (title == null) {
+            throw new IllegalArgumentException("title cannot be null");
+        }
+        if (category == null) {
+            throw new IllegalArgumentException("category cannot be null");
+        }
+        
         Risk r = new Risk(nextId, title, category, likelihood, impact);
         nextId++;
 
