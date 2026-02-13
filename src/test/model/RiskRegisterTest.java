@@ -34,6 +34,19 @@ public class RiskRegisterTest {
     }
 
     @Test
+    public void testStartingIdConstructorException() {
+        boolean thrown = false;
+
+        try {
+            new RiskRegister(0);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
     public void testStartingIdConstructorUsesStartingId() {
         RiskRegister rr = new RiskRegister(10);
         Risk a = rr.addRisk("A", "BBall", 1, 1);
@@ -49,6 +62,32 @@ public class RiskRegisterTest {
         assertEquals(r1, register.findById(r1.getId()));
         assertEquals(r2, register.findById(r2.getId()));
         assertEquals(r3, register.findById(r3.getId()));
+    }
+
+    @Test
+    public void testAddRiskThrowsExceptionNullTitle() {
+        boolean thrown = false;
+
+        try {
+            register.addRisk(null, "Schedule", 3, 3);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+    
+    @Test
+    public void testAddRiskThrowsExceptionNullCategory() {
+        boolean thrown = false;
+
+        try {
+            register.addRisk("Timing", null, 2, 2);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
     }
 
     @Test

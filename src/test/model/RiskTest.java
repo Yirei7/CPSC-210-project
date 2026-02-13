@@ -46,4 +46,141 @@ public class RiskTest {
         assertTrue(s.contains("Score=6"));
         assertTrue(s.contains("OPEN"));
     }
+
+    @Test
+    public void testGetTitle() {
+        assertEquals("Schedule slip", r.getTitle());
+    }
+
+    @Test
+    public void testGetCategory() {
+        assertEquals("Schedule", r.getCategory());
+    }
+
+    @Test
+    public void testGetImpact() {
+        assertEquals(3, r.getImpact());
+    }
+
+    @Test
+    public void testGetLikelihood() {
+        assertEquals(2, r.getLikelihood());
+    }
+
+    @Test
+    public void testConstructorThrowsExceptionBadId() {
+        boolean thrown = false;
+
+        try {
+            new Risk(0, "A", "B", 1, 1);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testConstructorThrowsExceptionNullTitle() {
+        boolean thrown = false;
+
+        try {
+            new Risk(1, null, "A", 2, 2);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testConstructorThrowsExceptionNullCategory() {
+        boolean thrown = false;
+
+        try {
+            new Risk(1, "Prep", null, 2, 2);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testConstructorThrowsExceptionBadLikelihood() {
+        boolean thrown = false;
+
+        try {
+            new Risk(1, "A", "B", 0, 1);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testConstructorThrowsExceptionBadImpact() {
+        boolean thrown = false;
+
+        try {
+            new Risk(1, "A", "B", 1, 7);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testSetLikelihoodExceptionTooSmall() {
+        boolean thrown = false;
+
+        try {
+            r.setLikelihood(0);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testSetLikelihoodExceptionTooLarge() {
+        boolean thrown = false;
+
+        try {
+            r.setLikelihood(6);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testSetImpactExceptionTooSmall() {
+        boolean thrown = false;
+
+        try {
+            r.setImpact(0);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
+
+    @Test
+    public void testSetImpactExceptionTooLarge() {
+        boolean thrown = false;
+
+        try {
+            r.setImpact(6);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
 }
