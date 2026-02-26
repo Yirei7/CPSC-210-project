@@ -12,13 +12,16 @@ public class RiskRegister {
 
     private List<Risk> risks;
     private int nextId;
+    private String name;
 
-    // EFFECTS: constructs empty register with nextId set to 1
-    public RiskRegister() {
+    // EFFECTS: constructs empty register (list of risks) with name and nextId set to 1
+    public RiskRegister(String name) {
+        this.name = name;
         risks = new ArrayList<>();
         nextId = 1;
     }
 
+    // EFFECTS: constructs empty register with name and nextId set to startingId
     public RiskRegister(int startingId) {
         if (startingId < 1) {
             throw new IllegalArgumentException("startingId must be >= 1");
