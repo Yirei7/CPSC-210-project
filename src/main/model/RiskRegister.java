@@ -22,7 +22,8 @@ public class RiskRegister {
     }
 
     // EFFECTS: constructs empty register with name and nextId set to startingId
-    public RiskRegister(int startingId) {
+    public RiskRegister(String name, int startingId) {
+        this.name = name;
         if (startingId < 1) {
             throw new IllegalArgumentException("startingId must be >= 1");
         }

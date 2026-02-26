@@ -16,7 +16,7 @@ public class RiskApp {
     
     // EFFECTS: runs risk application
     public RiskApp() {
-        register = new RiskRegister();
+        register = new RiskRegister("First Register");
         scanner = new Scanner(System.in);
         runApp();
     }
