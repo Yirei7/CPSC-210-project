@@ -2,13 +2,17 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import persistence.Writable;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
  * A collection of risks for a single project.
  * Supports adding risks, listing open risks sorted by priority, updating risk factors,
  * and closing risks so they no longer appear in the open list.
  */
-public class RiskRegister {
+public class RiskRegister implements Writable {
 
     private List<Risk> risks;
     private int nextId;
@@ -116,4 +120,40 @@ public class RiskRegister {
     public List<Risk> getAllRisks() {
         return new ArrayList<>(risks);
     } 
+
+    // EFFECTS: returns name of risk register
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("risks", risksToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray risksToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Risk r : risks) {
+            jsonArray.put(r.toJson());
+        }
+
+        return jsonArray;
+    }
+
+    // REQUIRES: removed risk exists
+    // MODIFIES: this
+    // EFFECTS: removes risk with corresponding id and returns that risk
+    public Risk removeRisk(int id) {
+        Risk r = findById(id);
+        if (r == null) {
+            throw new IllegalArgumentException("No risk with id " + id);
+        }
+        risks.remove(r);
+        return r;
+    }
 }

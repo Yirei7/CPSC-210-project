@@ -1,7 +1,12 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
+
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 import model.Risk;
 import model.RiskRegister;
@@ -13,11 +18,16 @@ public class RiskApp {
 
     private RiskRegister register;
     private Scanner scanner;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private static final String JSON_STORE = "./data/riskregister.json";
     
     // EFFECTS: runs risk application
     public RiskApp() {
         register = new RiskRegister("First Register");
         scanner = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -38,7 +48,13 @@ public class RiskApp {
                 updateRisk();
             } else if (choice == 4) {
                 closeRisk();
-            } else if (choice == 5) {
+            } else if (choice == 5){
+                removeRisk();
+            } else if (choice == 6) {
+                saveRiskRegister();
+            } else if (choice == 7) {
+                loadRiskRegister();
+            } else if (choice == 8) {
                 keepGoing = false;
                 System.out.println("Seeya later!");
             } else {
@@ -57,7 +73,10 @@ public class RiskApp {
         System.out.println("2) List open risks");
         System.out.println("3) Update risk likelihood and impact");
         System.out.println("4) Close risk");
-        System.out.println("5) Exit");
+        System.out.println("5) Remove risk");
+        System.out.println("6) Save list of risks to file");
+        System.out.println("7) Load list of risks from file");
+        System.out.println("8) Exit");
     }
 
     // MODIFIES: this
@@ -138,6 +157,42 @@ public class RiskApp {
             } catch (NumberFormatException e) {
                 System.out.println("Please enter an integer.");
             }
+        }
+    }
+
+    // EFFECTS: saves the risk register to file
+    private void saveRiskRegister() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(register);
+            jsonWriter.close();
+            System.out.println("Saved " + register.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads risk register from file
+    private void loadRiskRegister() {
+        try {
+            register = jsonReader.read();
+            System.out.println("Loaded " + register.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes risk from risk register
+    private void removeRisk() {
+        int id = readInt("ID: ");
+
+        try {
+            Risk r = register.removeRisk(id);
+            System.out.println("Removed: " + r);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }

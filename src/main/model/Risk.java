@@ -1,11 +1,15 @@
 package model;
 
+import persistence.Writable;
+
+import org.json.JSONObject;
+
 /**
  * A single project risk entry.
  * Stores fields for details (title, category), risk factors (likelihood, impact),
  * and a status (OPEN or CLOSED). The priority score is computed as likelihood * impact.
  */
-public class Risk {
+public class Risk implements Writable {
 
     private int id;
     private String title;
@@ -105,5 +109,17 @@ public class Risk {
             "ID %d | %s | Cat: %s | L=%d I=%d | Score=%d | %s",
             id, title, category, likelihood, impact, getScore(), status
         );
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("id", id);
+        json.put("title", title);
+        json.put("category", category);
+        json.put("likelihood", likelihood);
+        json.put("impact", impact);
+        json.put("status", status);
+        return json;
     }
 }

@@ -1,0 +1,21 @@
+{
+    "risks": [
+        {
+            "likelihood": 1,
+            "impact": 1,
+            "id": 1,
+            "title": "Cartwheel",
+            "category": "Exercise",
+            "status": "OPEN"
+        },
+        {
+            "likelihood": 2,
+            "impact": 2,
+            "id": 2,
+            "title": "Tripping",
+            "category": "Exercise",
+            "status": "OPEN"
+        }
+    ],
+    "name": "My risk register"
+}
