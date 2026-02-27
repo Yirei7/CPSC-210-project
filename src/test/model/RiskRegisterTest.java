@@ -9,8 +9,12 @@ import static org.junit.Assert.assertTrue;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import org.junit.jupiter.api.BeforeEach;
 
+@ExcludeFromJacocoGeneratedReport
 public class RiskRegisterTest {
 
     private RiskRegister register;

@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -14,6 +15,7 @@ import model.RiskRegister;
 /**
  * Console UI for Risk Register.
  */
+@ExcludeFromJacocoGeneratedReport
 public class RiskApp {
 
     private RiskRegister register;
