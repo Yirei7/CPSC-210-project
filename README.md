@@ -24,5 +24,6 @@ I am interested in this project idea because I often find myself in situations, 
 - As a user, I want to be able to view the list of risks in my risk register, including each risk's priority score and status.
 - As a user, I want to be able to update a risk's likelihood and impact after it is added, so the priority score updates.
 - As a user, I want to be able to close a risk when it is no longer active, so it no longer appears in the open risks list.
-- As a user, when I select the exit option from the application menu, I want to be reminded to save my list of risks to file and have the option to do so or not.
+- As a user, I want to be able to remove a risk so it no longer appears in any source file and therefore no longer exists.
+- As a user, when in the main menu, I want to be given the option to save my list of risks to file.
 - As a user, when I start the application, I want to be given the option to load my list of risks from file.
