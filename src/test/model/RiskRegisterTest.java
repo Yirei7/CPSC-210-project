@@ -20,7 +20,7 @@ public class RiskRegisterTest {
 
     @BeforeEach
     public void setUp() {
-        register = new RiskRegister();
+        register = new RiskRegister("myRegister");
         r1 = register.addRisk("Minor scope problem", "Scope", 2, 2);
         r2 = register.addRisk("Task delay", "Schedule", 5, 4);
         r3 = register.addRisk("Integration issues", "Technical", 3, 3);
@@ -28,7 +28,7 @@ public class RiskRegisterTest {
 
     @Test
     public void testConstructorFirstIdIsOne() {
-        RiskRegister rr = new RiskRegister();
+        RiskRegister rr = new RiskRegister("myRegister");
         Risk r = rr.addRisk("Test", "Cat", 1, 1);
         assertEquals(1, r.getId());
     }
@@ -38,7 +38,7 @@ public class RiskRegisterTest {
         boolean thrown = false;
 
         try {
-            new RiskRegister(0);
+            new RiskRegister("myRegister", 0);
         } catch (IllegalArgumentException e) {
             thrown = true;
         }
@@ -48,7 +48,7 @@ public class RiskRegisterTest {
 
     @Test
     public void testStartingIdConstructorUsesStartingId() {
-        RiskRegister rr = new RiskRegister(10);
+        RiskRegister rr = new RiskRegister("myRegister", 10);
         Risk a = rr.addRisk("A", "BBall", 1, 1);
         Risk b = rr.addRisk("B", "BBall", 1, 1);
         assertEquals(10, a.getId());
@@ -144,7 +144,7 @@ public class RiskRegisterTest {
 
     @Test
     public void testGetOpenRisksKeepsInsertionOrderEvenIfScoresDiffer() {
-        RiskRegister rr = new RiskRegister();
+        RiskRegister rr = new RiskRegister("myRegister");
         Risk a = rr.addRisk("A", "Punk", 1, 5);
         Risk b = rr.addRisk("B", "Punk", 5, 5);
         List<Risk> open = rr.getOpenRisks();
