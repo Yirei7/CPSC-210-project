@@ -161,4 +161,32 @@ public class RiskRegisterTest {
         all.clear();
         assertEquals(3, register.getAllRisks().size());
     }
+
+    @Test
+    public void testRemoveRiskRemovesExistingRisk() {
+        boolean thrown = false;
+
+        try {
+            Risk removed = register.removeRisk(r1.getId());
+            assertEquals(r1, removed);
+            assertEquals(null, register.findById(r1.getId()));
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertFalse(thrown);
+    }
+
+    @Test
+    public void testRemoveRiskThrowsExceptionIdMissing() {
+        boolean thrown = false;
+
+        try {
+            register.removeRisk(999);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+
+        assertTrue(thrown);
+    }
 }

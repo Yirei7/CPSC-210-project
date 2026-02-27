@@ -8,6 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+// Citation:
+// Adapted from CPSC 210's JSONSERIALIZATIONDEMO project's JsonTest.java
+// Accessed 2026-02-26 via GitHub
+// Modifications: renamed class, reconfigured test to fit RiskRegister
+
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
     protected void checkRisk(int id, String title, String category, int likelilhood, int impact, RiskStatus status, Risk risk) {
