@@ -1,4 +1,11 @@
 {
-    "risks": [],
+    "risks": [{
+        "likelihood": 3,
+        "impact": 2,
+        "id": 1,
+        "title": "afdsa",
+        "category": "asdfads",
+        "status": "OPEN"
+    }],
     "name": "First Register"
 }

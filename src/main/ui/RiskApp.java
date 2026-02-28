@@ -34,37 +34,50 @@ public class RiskApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: runs the main menu loop until the user exits
+    // EFFECTS: runs the main menu loop until the user exits, then closes the scanner
     private void runApp() {
         boolean keepGoing = true;
 
         while (keepGoing) {
-            printMenu();
-            int choice = readInt("Choose: ");
-
-            if (choice == 1) {
-                addRisk();
-            } else if (choice == 2) {
-                listOpenRisks();
-            } else if (choice == 3) {
-                updateRisk();
-            } else if (choice == 4) {
-                closeRisk();
-            } else if (choice == 5){
-                removeRisk();
-            } else if (choice == 6) {
-                saveRiskRegister();
-            } else if (choice == 7) {
-                loadRiskRegister();
-            } else if (choice == 8) {
-                keepGoing = false;
-                System.out.println("Seeya later!");
-            } else {
-                System.out.println("Invalid choice.");
-            }
+            int choice = promptForMenuChoice();
+            keepGoing = handleMenuChoice(choice);
         }
 
         scanner.close();
+    }
+
+    // EFFECTS: prints the menu and returns the user's chosen integer option
+    private int promptForMenuChoice() {
+        printMenu();
+        return readInt("Choose: ");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: executes the action for the given choice
+    //          returns false only when the user chooses to exit
+    private boolean handleMenuChoice(int choice) {
+        if (choice == 1) {
+            addRisk();
+        } else if (choice == 2) {
+            listOpenRisks();
+        } else if (choice == 3) {
+            updateRisk();
+        } else if (choice == 4) {
+            closeRisk();
+        } else if (choice == 5) {
+            removeRisk();
+        } else if (choice == 6) {
+            saveRiskRegister();
+        } else if (choice == 7) {
+            loadRiskRegister();
+        } else if (choice == 8) {
+            System.out.println("Seeya later!");
+            return false;
+        } else {
+            System.out.println("Invalid choice.");
+        }
+
+        return true;
     }
 
     // EFFECTS: prints menu options

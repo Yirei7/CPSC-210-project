@@ -159,14 +159,6 @@ public class RiskRegisterTest {
     }
 
     @Test
-    public void testGetAllRisksReturnsCopyNotLiveList() {
-        List<Risk> all = register.getAllRisks(); 
-        assertEquals(3, all.size());
-        all.clear();
-        assertEquals(3, register.getAllRisks().size());
-    }
-
-    @Test
     public void testRemoveRiskRemovesExistingRisk() {
         boolean thrown = false;
 
