@@ -12,40 +12,40 @@ import org.junit.jupiter.api.BeforeEach;
 @ExcludeFromJacocoGeneratedReport
 public class RiskTest {
 
-    private Risk r;
+    private Risk risk;
 
     @BeforeEach
     public void runBefore() {
-        r = new Risk(1, "Schedule slip", "Schedule", 2, 3);
+        risk = new Risk(1, "Schedule slip", "Schedule", 2, 3);
     }
 
     @Test
     public void testConstructorInitializesOpen() {
-        assertEquals(RiskStatus.OPEN, r.getStatus());
-        assertEquals(6, r.getScore());
+        assertEquals(RiskStatus.OPEN, risk.getStatus());
+        assertEquals(6, risk.getScore());
     }
 
     @Test
     public void testGetScore() {
-        assertEquals(6, r.getScore());
+        assertEquals(6, risk.getScore());
     }
 
     @Test
     public void testCloseSetsStatusClosed() {
-        r.close();
-        assertEquals(RiskStatus.CLOSED, r.getStatus());
+        risk.close();
+        assertEquals(RiskStatus.CLOSED, risk.getStatus());
     }
 
     @Test
     public void testCloseRepeat() {
-        r.close();
-        r.close();
-        assertEquals(RiskStatus.CLOSED, r.getStatus());
+        risk.close();
+        risk.close();
+        assertEquals(RiskStatus.CLOSED, risk.getStatus());
     }
 
     @Test
     public void testToStringContainsKeyFields() {
-        String s = r.toString();
+        String s = risk.toString();
         assertTrue(s.contains("ID 1"));
         assertTrue(s.contains("Score=6"));
         assertTrue(s.contains("OPEN"));
@@ -53,22 +53,22 @@ public class RiskTest {
 
     @Test
     public void testGetTitle() {
-        assertEquals("Schedule slip", r.getTitle());
+        assertEquals("Schedule slip", risk.getTitle());
     }
 
     @Test
     public void testGetCategory() {
-        assertEquals("Schedule", r.getCategory());
+        assertEquals("Schedule", risk.getCategory());
     }
 
     @Test
     public void testGetImpact() {
-        assertEquals(3, r.getImpact());
+        assertEquals(3, risk.getImpact());
     }
 
     @Test
     public void testGetLikelihood() {
-        assertEquals(2, r.getLikelihood());
+        assertEquals(2, risk.getLikelihood());
     }
 
     @Test
@@ -141,7 +141,7 @@ public class RiskTest {
         boolean thrown = false;
 
         try {
-            r.setLikelihood(0);
+            risk.setLikelihood(0);
         } catch (IllegalArgumentException e) {
             thrown = true;
         }
@@ -154,7 +154,7 @@ public class RiskTest {
         boolean thrown = false;
 
         try {
-            r.setLikelihood(6);
+            risk.setLikelihood(6);
         } catch (IllegalArgumentException e) {
             thrown = true;
         }
@@ -167,7 +167,7 @@ public class RiskTest {
         boolean thrown = false;
 
         try {
-            r.setImpact(0);
+            risk.setImpact(0);
         } catch (IllegalArgumentException e) {
             thrown = true;
         }
@@ -180,7 +180,7 @@ public class RiskTest {
         boolean thrown = false;
 
         try {
-            r.setImpact(6);
+            risk.setImpact(6);
         } catch (IllegalArgumentException e) {
             thrown = true;
         }

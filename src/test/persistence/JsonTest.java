@@ -15,7 +15,8 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
 public class JsonTest {
-    protected void checkRisk(int id, String title, String category, int likelilhood, int impact, RiskStatus status, Risk risk) {
+    protected void checkRisk(int id, String title, String category, int likelilhood, 
+                                int impact, RiskStatus status, Risk risk) {
         assertEquals(id, risk.getId());
         assertEquals(title, risk.getTitle());
         assertEquals(category, risk.getCategory());
