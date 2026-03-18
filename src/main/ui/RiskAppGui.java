@@ -40,6 +40,9 @@ import persistence.JsonWriter;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -52,6 +55,7 @@ import java.awt.event.ActionListener;
  * Graphical user interface for the Risk Register application.
  * Allows users to view, add, update, close, remove, save, and load risks.
  */
+@ExcludeFromJacocoGeneratedReport
 public class RiskAppGui extends JFrame {
 
     private static final String JSON_STORE = "./data/riskregister.json";
@@ -178,13 +182,13 @@ public class RiskAppGui extends JFrame {
     // MODIFIES: this
     // EFFECTS: creates the non editable risk table, installs its selection
     //          listener, wraps it in a scroll pane, and returns that pane
+    @ExcludeFromJacocoGeneratedReport
     private JScrollPane buildRiskTablePane() {
         String[] columns = {"ID", "Title", "Category", "Likelihood", "Impact", "Priority", "Status"};
-
+        
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                // EFFECTS: returns false so table cells cannot be edited directly
                 return false;
             }
         };
@@ -547,6 +551,7 @@ public class RiskAppGui extends JFrame {
         SwingUtilities.invokeLater(RiskAppGui::new);
     }
 
+    @ExcludeFromJacocoGeneratedReport
     private static class RiskMatrixPanel extends JPanel {
 
         private List<Risk> risks = new ArrayList<>();
