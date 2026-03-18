@@ -11,10 +11,18 @@ I am interested in this project idea because I often find myself in situations, 
 
 
 ## User Stories
-- As a user, I want to be able to add a risk to my risk register and specify its title, category, likelihood, and impact.
+- As a user, I want to be able to add multiple risks to my risk register and specify their title, category, likelihood, and impact.
 - As a user, I want to be able to view the list of risks in my risk register, including each risk's priority score and status.
 - As a user, I want to be able to update a risk's likelihood and impact after it is added, so the priority score updates.
 - As a user, I want to be able to close a risk when it is no longer active, so it no longer appears in the open risks list.
 - As a user, I want to be able to remove a risk so it no longer appears in any source file and therefore no longer exists.
 - As a user, when in the main menu, I want to be given the option to save my entire list of risks to file.
 - As a user, when I start the application, I want to be given the option to load my list of risks from file.
+
+## Instructions for End User
+- You can view the panel that displays the risks that have already been added to the risk register by viewing the risk box located in the center-left of the screen.
+- You can generate the first required action related to the user story "add multiple risks to my risk register" by completing the form "Risk Details" with your desired specifications and subsequently pressing the "Add Risk" button.
+- You can generate the second required action related to the user story "add multiple risks to my risk register" by clicking your chosen risk and then the "Remove Risk" button to remove the risk from the interface. You can perform this action repeatedly if you would like multiple risks to be temporarily removed from your risk register.
+- You can located my visual component by viewing the bottom half of the window where the "Risk Matrix" is. This diagram displays how many risks in your current risk register fit under each priority score.
+- You can save the state of my application by clicking the top left corner, labeled "File," then clicking "Save."
+- You can reload the state of my application by clicking the top left corner, labeled "File," then clicking "Load."
