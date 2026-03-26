@@ -41,6 +41,7 @@ public class RiskRegister implements Writable {
     // MODIFIES: this
     // EFFECTS: creates a new risk with a fresh id, adds it to the register, increments nextId,
     //          and returns the created risk
+    //          Also, it logs this as an event
     public Risk addRisk(String title, String category, int likelihood, int impact) {
         if (title == null) {
             throw new IllegalArgumentException("title cannot be null");
@@ -53,6 +54,9 @@ public class RiskRegister implements Writable {
         nextId++;
 
         risks.add(r);
+
+        EventLog.getInstance().logEvent(new Event("Risk added to risk register."));
+
         return r;
     }
 
@@ -71,6 +75,7 @@ public class RiskRegister implements Writable {
     // EFFECTS: if an OPEN risk with the given id exists, updates its likelihood and impact
     //          and returns true;
     //          otherwise returns false and makes no changes
+    //          Also, it logs this as an event
     public boolean updateRisk(int id, int likelihood, int impact) {
         Risk r = findById(id);
         if (r == null) {
@@ -82,6 +87,11 @@ public class RiskRegister implements Writable {
 
         r.setImpact(impact);
         r.setLikelihood(likelihood);
+
+        EventLog.getInstance().logEvent(new Event(
+                "Updated risk ID " + id + " with likelihood " + likelihood
+                    + " and impact " + impact + "."));
+
         return true;
     }
 
@@ -89,6 +99,7 @@ public class RiskRegister implements Writable {
     // EFFECTS: if an OPEN risk with the given id exists, sets its status to CLOSED and
     //          returns true;
     //          otherwise returns false and makes no changes
+    //          Also, it logs this as an event
     public boolean closeRisk(int id) {
         Risk r = findById(id);
         if (r == null) {
@@ -99,6 +110,9 @@ public class RiskRegister implements Writable {
         }
 
         r.close();
+
+        EventLog.getInstance().logEvent(new Event("Closed risk ID " + id + "."));
+
         return true;
     }
 
@@ -111,6 +125,15 @@ public class RiskRegister implements Writable {
                 open.add(r);
             }
         }
+
+        return open;
+    }
+
+    // EFFECTS: returns all open risks and logs viewing of open risks in register.
+    public List<Risk> viewOpenRisks() {
+        List<Risk> open = getOpenRisks();
+
+        EventLog.getInstance().logEvent(new Event("Viewed open risks in risk register."));
 
         return open;
     }
@@ -148,12 +171,16 @@ public class RiskRegister implements Writable {
     // REQUIRES: removed risk exists
     // MODIFIES: this
     // EFFECTS: removes risk with corresponding id and returns that risk
+    //          Also, it logs this as an event
     public Risk removeRisk(int id) {
         Risk r = findById(id);
         if (r == null) {
             throw new IllegalArgumentException("No risk with id " + id);
         }
         risks.remove(r);
+
+        EventLog.getInstance().logEvent(new Event("Risk removed from risk register."));
+
         return r;
     }
 }

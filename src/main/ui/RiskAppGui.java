@@ -51,6 +51,12 @@ import java.util.List;
 
 import java.awt.event.ActionListener;
 
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
+import model.Event;
+import model.EventLog;
+
 /**
  * Graphical user interface for the Risk Register application.
  * Allows users to view, add, update, close, remove, save, and load risks.
@@ -98,10 +104,19 @@ public class RiskAppGui extends JFrame {
     //          close operation, size, location, and layout
     private void initializeFrame() {
         setTitle("Risk Register");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(1100, 750);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog();
+                dispose();
+                System.exit(0);
+            }
+        });
     }
 
     // MODIFIES: this
@@ -119,7 +134,11 @@ public class RiskAppGui extends JFrame {
         saveItem.addActionListener(e -> saveRiskRegister());
 
         JMenuItem exitItem = new JMenuItem("Exit");
-        exitItem.addActionListener(e -> dispose());
+        exitItem.addActionListener(e -> {
+            printEventLog();
+            dispose();
+            System.exit(0);
+        });
 
         fileMenu.add(loadItem);
         fileMenu.add(saveItem);
@@ -128,6 +147,15 @@ public class RiskAppGui extends JFrame {
 
         menuBar.add(fileMenu);
         setJMenuBar(menuBar);
+    }
+
+    // EFFECTS: prints all events currently in the event log to the console
+    private void printEventLog() {
+        EventLog eventLog = EventLog.getInstance();
+
+        for (Event next : eventLog) {
+            System.out.println(next.toString());
+        }
     }
 
     // MODIFIES: this
@@ -459,7 +487,7 @@ public class RiskAppGui extends JFrame {
     private void refreshView() {
         tableModel.setRowCount(0);
 
-        List<Risk> openRisks = register.getOpenRisks();
+        List<Risk> openRisks = register.viewOpenRisks();
 
         for (Risk r : openRisks) {
             Object[] row = {

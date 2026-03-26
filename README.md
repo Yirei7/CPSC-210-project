@@ -26,3 +26,40 @@ I am interested in this project idea because I often find myself in situations, 
 - You can located my visual component by viewing the bottom half of the window where the "Risk Matrix" is. This diagram displays how many risks in your current risk register fit under each priority score.
 - You can save the state of my application by clicking the top left corner, labeled "File," then clicking "Save."
 - You can reload the state of my application by clicking the top left corner, labeled "File," then clicking "Load."
+
+## Phase 4: Task 2"
+Sample event log:
+Thu Mar 26 11:31:15 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:20 PDT 2026
+Risk added to risk register.
+Thu Mar 26 11:31:20 PDT 2026
+Risk added to risk register.
+Thu Mar 26 11:31:20 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:37 PDT 2026
+Risk added to risk register.
+Thu Mar 26 11:31:37 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:50 PDT 2026
+Updated risk ID 2 with likelihood 2 and impact 2.
+Thu Mar 26 11:31:50 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:54 PDT 2026
+Risk removed from risk register.
+Thu Mar 26 11:31:54 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:57 PDT 2026
+Closed risk ID 2.
+Thu Mar 26 11:31:57 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:31:59 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:32:01 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:32:01 PDT 2026
+Viewed open risks in risk register.
+Thu Mar 26 11:32:21 PDT 2026
+Risk added to risk register.
+Thu Mar 26 11:32:21 PDT 2026
+Viewed open risks in risk register.
