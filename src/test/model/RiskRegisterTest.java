@@ -185,4 +185,13 @@ public class RiskRegisterTest {
 
         assertTrue(thrown);
     }
+
+    @Test
+    void testviewOpenRisks() {
+        List<Risk> view = register.viewOpenRisks();
+        assertEquals(3, view.size());
+        assertEquals(r1, view.get(0));
+        assertEquals(r2, view.get(1));
+        assertEquals(r3, view.get(2));
+    }
 }

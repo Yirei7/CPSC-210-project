@@ -27,7 +27,7 @@ I am interested in this project idea because I often find myself in situations, 
 - You can save the state of my application by clicking the top left corner, labeled "File," then clicking "Save."
 - You can reload the state of my application by clicking the top left corner, labeled "File," then clicking "Load."
 
-## Phase 4: Task 2"
+## Phase 4: Task 2
 Sample event log:
 Thu Mar 26 11:31:15 PDT 2026
 Viewed open risks in risk register.
@@ -63,3 +63,8 @@ Thu Mar 26 11:32:21 PDT 2026
 Risk added to risk register.
 Thu Mar 26 11:32:21 PDT 2026
 Viewed open risks in risk register.
+
+## Phase 4: Task 3
+One refactoring I would consider for my current project is extracting the persistence setup into a small persistence manager class. In the current design, both RiskApp and RiskAppGui create their own JsonReader and JsonWriter objects using the same JSON file path. This duplication works, but it means persistence-related setup is repeated across both UI classes. If I had more time, I would add a separate class used for creating and managing the reader and writer, and possibly centralizing save/load operations as well. Thus, both UI classes could then use that shared component instead of each handling setup independently.
+
+I think this refactoring would improve this design by reducing duplication and making responsibilities clearer. Right now, the UI classes are responsible not only for user interaction, but also for some persistence configuration. Moving that setup into a dedicated class would better separate jobs and make the code easier to maintain if the storage location or persistence behaviour changes later. This would not add any new features, but it would definitely make the design more consistent.
