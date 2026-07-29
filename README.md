@@ -1,4 +1,4 @@
-# My Personal Project 
+# Risk Register Application 
 
 ## My Project Description
 
